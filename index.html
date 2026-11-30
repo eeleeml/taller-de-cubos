@@ -255,6 +255,7 @@ header.top p{margin:0;max-width:58ch;color:var(--muted)}
     <section class="panel controls" aria-label="Controles de giro">
       <h2>Girar <span id="selName">el modelo</span></h2>
       <div class="seg" id="selSeg" role="group" aria-label="Vista que giran los controles"></div>
+      <p class="locked" id="lockNote" hidden>Esta vista está fija hasta que respondas, como en un examen. Después podrás girarla.</p>
       <div class="rotgrid" id="rotgrid"></div>
       <div class="ctlrow">
         <button class="btn" id="btnSnap" title="Ajusta a la posición alineada más cercana (doble clic en la vista)">Enderezar</button>
@@ -272,6 +273,7 @@ header.top p{margin:0;max-width:58ch;color:var(--muted)}
     <!-- STAGE -->
     <section class="stage" id="stage" aria-label="Vista 3D">
       <div class="stagebar">
+        <button class="btn primary" id="btnRotPractice" title="La herramienta inventa un modelo y cuatro opciones; solo una es el modelo girado">Practicar con ejercicios</button>
         <button class="btn" id="btnCompare" aria-pressed="false" title="Añade una segunda figura para comprobar si es el modelo girado">Comparar con otra figura</button>
         <p class="hint" id="compareHint">Empieza construyendo el modelo. Cuando quieras comprobar una opción, activa la comparación.</p>
       </div>
@@ -303,7 +305,7 @@ header.top p{margin:0;max-width:58ch;color:var(--muted)}
     <section class="cstage" id="cstage" aria-label="Ejercicio de construcción" hidden>
       <div class="stagebar">
         <button class="btn primary" id="btnNew">Nuevo ejercicio</button>
-        <label class="lvl">Dificultad
+        <label class="lvl" id="lvlCons">Dificultad
           <select id="level">
             <option value="1">Fácil</option>
             <option value="2" selected>Media</option>
@@ -317,33 +319,47 @@ header.top p{margin:0;max-width:58ch;color:var(--muted)}
           <label class="lvl">Fondo <select id="gZ"></select></label>
           <label class="lvl">Cubos <select id="gN"></select></label>
         </span>
-        <p class="hint">Copia el enunciado en Figura y en las piezas 1 a 4, o pide un ejercicio nuevo para practicar.</p>
+        <label class="lvl" id="lvlRot">Dificultad
+          <select id="rlevel">
+            <option value="1">Fácil</option>
+            <option value="2" selected>Media</option>
+            <option value="3">Difícil</option>
+            <option value="c">Personalizado</option>
+          </select>
+        </label>
+        <span class="custom" id="rcustom" hidden>
+          <label class="lvl">Cubos <select id="rN"></select></label>
+          <label class="lvl">Codos <select id="rB"></select></label>
+          <label class="lvl">En espejo <select id="rM"></select></label>
+        </span>
+        <button class="btn" id="btnExit">Salir del ejercicio</button>
+        <p class="hint" id="cHint">Copia el enunciado en Figura y en las piezas 1 a 4, o pide un ejercicio nuevo para practicar.</p>
       </div>
       <article class="panel viewer big" id="cardT">
         <div class="vhead">
-          <h3>Figura</h3>
+          <h3 id="hT">Figura</h3>
           <span class="count" id="countT"></span>
           <button class="edit" data-edit="T">Editar</button>
         </div>
         <div class="canvas" id="viewT"><div class="empty" id="emptyT">Construye aquí la figura del enunciado.</div></div>
       </article>
       <article class="panel viewer pc" id="card1">
-        <div class="vhead"><h3><span class="dot" style="background:#F08A6C"></span>Pieza 1</h3><span class="count" id="count1"></span><button class="edit" data-edit="1">Editar</button></div>
+        <div class="vhead"><h3 id="h1"><span class="dot" style="background:#F08A6C"></span>Pieza 1</h3><span class="count" id="count1"></span><button class="edit" data-edit="1">Editar</button></div>
         <div class="canvas" id="view1"><div class="empty" id="empty1">Construye la pieza 1.</div></div>
         <div class="pfoot"><button class="btn sm" data-ans="1">Sobra esta</button><span class="tag" id="tag1" hidden></span></div>
       </article>
       <article class="panel viewer pc" id="card2">
-        <div class="vhead"><h3><span class="dot" style="background:#5FBF8A"></span>Pieza 2</h3><span class="count" id="count2"></span><button class="edit" data-edit="2">Editar</button></div>
+        <div class="vhead"><h3 id="h2"><span class="dot" style="background:#5FBF8A"></span>Pieza 2</h3><span class="count" id="count2"></span><button class="edit" data-edit="2">Editar</button></div>
         <div class="canvas" id="view2"><div class="empty" id="empty2">Construye la pieza 2.</div></div>
         <div class="pfoot"><button class="btn sm" data-ans="2">Sobra esta</button><span class="tag" id="tag2" hidden></span></div>
       </article>
       <article class="panel viewer pc" id="card3">
-        <div class="vhead"><h3><span class="dot" style="background:#B08AE6"></span>Pieza 3</h3><span class="count" id="count3"></span><button class="edit" data-edit="3">Editar</button></div>
+        <div class="vhead"><h3 id="h3"><span class="dot" style="background:#B08AE6"></span>Pieza 3</h3><span class="count" id="count3"></span><button class="edit" data-edit="3">Editar</button></div>
         <div class="canvas" id="view3"><div class="empty" id="empty3">Construye la pieza 3.</div></div>
         <div class="pfoot"><button class="btn sm" data-ans="3">Sobra esta</button><span class="tag" id="tag3" hidden></span></div>
       </article>
       <article class="panel viewer pc" id="card4">
-        <div class="vhead"><h3><span class="dot" style="background:#EDBB4A"></span>Pieza 4</h3><span class="count" id="count4"></span><button class="edit" data-edit="4">Editar</button></div>
+        <div class="vhead"><h3 id="h4"><span class="dot" style="background:#EDBB4A"></span>Pieza 4</h3><span class="count" id="count4"></span><button class="edit" data-edit="4">Editar</button></div>
         <div class="canvas" id="view4"><div class="empty" id="empty4">Construye la pieza 4.</div></div>
         <div class="pfoot"><button class="btn sm" data-ans="4">Sobra esta</button><span class="tag" id="tag4" hidden></span></div>
       </article>
@@ -379,6 +395,7 @@ header.top p{margin:0;max-width:58ch;color:var(--muted)}
       <li>Cuando termines una figura, pulsa Confirmar figura. Así la vista 3D la muestra entera y puedes girarla sin que vuelva al modo de edición. Para cambiarla otra vez, pulsa Editar.</li>
       <li>Para girar sobre un solo eje, arrastra uno de los aros de colores que rodean la figura (rojo X, verde Y, azul Z): la figura se queda justo donde la sueltas, y arriba ves cuántos grados has girado. Arrastrando fuera de los aros la giras libremente: si la sueltas con impulso sigue girando un poco, y si al parar queda casi recta, se endereza sola. Los controles del panel lateral (giros de 90° en cada sentido, Enderezar, Restablecer y el botón de los aros, que los muestra u oculta) actúan sobre la vista seleccionada, la que tiene el borde amarillo: tocar una vista la selecciona. Las flechas del teclado también giran 90° la vista seleccionada.</li>
       <li>El cubo de la esquina gira con la figura. Toca una de sus caras (Frente, Arriba, Derecha…) para ver la figura justo desde ese lado, o una arista o esquina para verla en diagonal. Con la rueda del ratón o pellizcando la acercas, y con doble clic la enderezas.</li>
+      <li>Para practicar sin enunciado, pulsa Practicar con ejercicios: verás un modelo y cuatro opciones, y solo una es el modelo girado. Las demás son su imagen en espejo o una figura casi igual. Todo está fijo, como en un examen, hasta que respondas con Es esta; entonces puedes girarlas, y Orientar las opciones las pone en la postura del modelo. Con Personalizado eliges los cubos, los codos y cuántas opciones van en espejo.</li>
       <li>Activa Girar A y B juntas para que al girar una vista la otra haga exactamente el mismo giro. Pon antes las dos en la misma postura con Restablecer ambas (o con Orientar B como A) y explóralas a la vez.</li>
       <li>Si B es A girada, Orientar B como A la gira hasta que ambas se ven igual. Si es su imagen en espejo, te lo indica, porque eso no se consigue girando.</li>
     </ol>
@@ -578,7 +595,20 @@ class Viewer{
     m.renderOrder = 20;
     return m;
   }
+  // Vista fija (ejercicio de examen): no se puede girar, solo acercar
+  setLocked(on){
+    this.locked = on;
+    if(on){
+      this.anim = null; this.spin = null; this.drag = null;
+      this.group.quaternion.identity();
+      // Las figuras de brazos llenan poco su caja: se acercan un poco (sigue cabiendo al girarlas)
+      this.zoom = 1.25; this.resize();
+    }
+    this.vcube.visible = !on;
+    this.paintRings();
+  }
   cubeAt(e){
+    if(this.locked) return null;
     this.ray.setFromCamera(this.ndc(e), this.cam);
     const hits = this.ray.intersectObject(this.vcube, false);
     if(!hits.length) return null;
@@ -638,7 +668,7 @@ class Viewer{
     this.paintRings();
   }
   paintRings(){
-    this.rings.visible = this.ringsOn && this.hasCubes;
+    this.rings.visible = this.ringsOn && this.hasCubes && !this.locked;
     const act = this.drag && this.drag.active ? this.drag.ring : null;
     for(const r of this.ringList){
       const hot = act ? r === act : r === this.hoverRing;
@@ -654,7 +684,7 @@ class Viewer{
     return new THREE.Vector2(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
   }
   ringAt(e){
-    if(!this.ringsOn || !this.hasCubes) return null;
+    if(!this.ringsOn || !this.hasCubes || this.locked) return null;
     this.ray.setFromCamera(this.ndc(e), this.cam);
     const hits = this.ray.intersectObjects(this.ringList.map(r => r.hit), false);
     if(!hits.length) return null;
@@ -811,6 +841,7 @@ class Viewer{
     this.anim = {q0:this.group.quaternion.clone(), q1:q1.clone(), t0:performance.now(), dur:380};
   }
   rotate(axis, sign){
+    if(this.locked) return;
     const ax = new THREE.Vector3(axis==="x"?1:0, axis==="y"?1:0, axis==="z"?1:0);
     this.animateTo(new THREE.Quaternion().setFromAxisAngle(ax, (sign||1)*Math.PI/2).multiply(this.target()));
   }
@@ -823,6 +854,7 @@ class Viewer{
   // Enderezar e imán actúan en cada vista por separado: con las vistas enlazadas,
   // cada una va a SU posición recta más cercana (un mismo giro no las dejaría rectas a las dos)
   snap(){
+    if(this.locked) return;
     this.animateTo(this.nearestAligned().q, true);
     if(linkOn && this.peer) this.peer.animateTo(this.peer.nearestAligned().q, true);
   }
@@ -835,6 +867,7 @@ class Viewer{
   }
   // Restablecer es absoluto: con las vistas enlazadas vuelven las dos a la posición inicial
   reset(){
+    if(this.locked){ this.setZoom(1); return; }
     for(const v of (linkOn && this.peer) ? [this, this.peer] : [this]){
       v.animateTo(new THREE.Quaternion(), true); v.setZoom(1);
     }
@@ -859,7 +892,7 @@ class Viewer{
         return;
       }
       if(this.onSelect) this.onSelect();
-      if(pointers.size > 2 || pinch) return;
+      if(pointers.size > 2 || pinch || this.locked) return;
       this.spin = null;
       if(linkOn && this.peer) this.peer.spin = null;
       id = e.pointerId; last = [e.clientX, e.clientY]; start = last.slice(); moved = false;
@@ -959,6 +992,7 @@ class Viewer{
       "-": () => this.setZoom(this.zoom/1.2), Home: () => this.reset()
     };
     const f = keys[e.key];
+    if(this.locked && !["+","=","-"].includes(e.key)) return false;
     if(!f || e.altKey || e.ctrlKey || e.metaKey) return false;
     e.preventDefault(); f();
     return true;
@@ -1010,37 +1044,63 @@ const PCOL = {"1":0xF08A6C, "2":0x5FBF8A, "3":0xB08AE6, "4":0xEDBB4A};
 const PCSS = {"1":"#F08A6C", "2":"#5FBF8A", "3":"#B08AE6", "4":"#EDBB4A"};
 const GREY = 0xAEB6C4;
 const dotHTML = k => '<span class="dot" style="background:'+PCSS[k]+'"></span>';
+/* Ejercicio de rotación: usa las mismas cinco vistas que Construcción (T = modelo, 1-4 = opciones A-D),
+   con sus propias figuras para no tocar las de Construcción */
+const LET = {"1":"A", "2":"B", "3":"C", "4":"D"};
+const rx = { on:false, figs:{}, kind:{}, correct:null };
+for(const k of CKEYS) rx.figs[k] = mkFig([1,1,1], []);
+let rs = {revealed:false, wrong:new Set(), last:null, hint:false, answer:null};
+const prac = () => mode === "rot" && rx.on;
+function figOf(k){ return prac() && CKEYS.includes(k) ? rx.figs[k] : figs[k]; }
+
 // Etiquetas de los botones de pestaña (el editor y el panel de giro)
 function tabLabel(k){
   if(k === "A") return "Modelo (A)";
   if(k === "B") return "Opción (B)";
-  if(k === "T") return "Figura";
-  return dotHTML(k) + k;
+  if(k === "T") return prac() ? "Modelo" : "Figura";
+  return prac() ? LET[k] : dotHTML(k) + k;
 }
 const INTRO = {
   rot: "Construye la figura modelo y la opción que dudas, nivel a nivel. Gíralas en 3D y comprueba al instante si la opción es la misma figura girada o su imagen en espejo.",
+  rotx: "Ejercicio de rotación: el modelo y las cuatro opciones están fijos, como en un examen. Encuentra la opción que es el modelo girado; al responder podrás girarlas todas para comprobarlo.",
   cons: "Una figura y cuatro piezas: tres la forman y una sobra. Copia el enunciado o pide un ejercicio nuevo, gira las piezas y encuentra la que sobra; después verás dónde va cada una."
 };
 // Figuras visibles y editables en la pestaña actual
-function keysFor(){ return mode === "cons" ? CKEYS : comparing ? ["A","B"] : ["A"]; }
-function modeKeys(){ return mode === "cons" ? CKEYS : ["A","B"]; }
+function keysFor(){ return mode === "cons" || prac() ? CKEYS : comparing ? ["A","B"] : ["A"]; }
+function modeKeys(){ return mode === "cons" || prac() ? CKEYS : ["A","B"]; }
 
 /* Pestañas Rotación / Construcción */
 function applyLayout(){
-  const rot = mode === "rot";
+  const rot = mode === "rot", p = prac();
   $("modeRot").setAttribute("aria-selected", rot);
   $("modeCons").setAttribute("aria-selected", !rot);
-  $("stage").hidden = !rot;
-  $("cstage").hidden = rot;
+  $("stage").hidden = !rot || p;
+  $("cstage").hidden = rot && !p;
   $("howRot").hidden = !rot;
   $("howCons").hidden = rot;
-  $("intro").textContent = INTRO[mode];
-  $("pairTools").hidden = !(rot && comparing);
+  $("intro").textContent = p ? INTRO.rotx : INTRO[mode];
+  $("pairTools").hidden = !(rot && comparing && !p);
   $("btnCopy").hidden = !(rot && comparing);
   $("btnSwap").hidden = !(rot && comparing);
+  // La zona de ejercicio sirve a las dos pestañas: cambian los textos y los controles
+  $("cstage").setAttribute("aria-label", p ? "Ejercicio de rotación" : "Ejercicio de construcción");
+  $("lvlCons").hidden = p; $("custom").hidden = p || $("level").value !== "c";
+  $("lvlRot").hidden = !p; $("rcustom").hidden = !p || $("rlevel").value !== "c";
+  $("btnExit").hidden = !p;
+  $("cHint").textContent = p
+    ? "Elige una opción con Es esta. Para volver a construir tus propias figuras, pulsa Salir del ejercicio."
+    : "Copia el enunciado en Figura y en las piezas 1 a 4, o pide un ejercicio nuevo para practicar.";
+  $("hT").textContent = p ? "Modelo" : "Figura";
+  for(const k of PKEYS){
+    $("h"+k).innerHTML = p ? "Opción " + LET[k] : dotHTML(k) + "Pieza " + k;
+    document.querySelector('[data-ans="'+k+'"]').textContent = p ? "Es esta" : "Sobra esta";
+  }
+  for(const k of CKEYS) document.querySelector('[data-edit="'+k+'"]').hidden = p;
+  $("btnOrient").textContent = p ? "Orientar las opciones como el modelo" : "Orientar las piezas como en la figura";
+  for(const k of CKEYS) viewers[k].setLocked(p && !rs.revealed);
   renderEditor();
   renderControls();
-  if(!rot) renderCons();
+  if(!rot) renderCons(); else if(p) renderRx();
   // Las vistas que estaban ocultas no tenían tamaño
   requestAnimationFrame(() => { for(const k of ALL) viewers[k].resize(); });
 }
@@ -1081,24 +1141,26 @@ $("btnCompare").addEventListener("click", () => setCompare(!comparing));
 
 /* Controles de giro comunes */
 function select(k){
-  if(mode === "rot" && !comparing) k = "A";
+  if(mode === "rot" && !comparing && !rx.on) k = "A";
   if(sel === k || !keysFor().includes(k)) return;
   sel = k;
   renderControls();
   save();
 }
 function selName(k){
-  if(k === "T") return "la figura";
-  if(PKEYS.includes(k)) return "la pieza " + k;
+  if(k === "T") return prac() ? "el modelo" : "la figura";
+  if(PKEYS.includes(k)) return prac() ? "la opción " + LET[k] : "la pieza " + k;
   return !comparing ? "el modelo" : k === "A" ? "el modelo (A)" : "la opción (B)";
 }
 function fillSeg(el, keys, isOn, onClick){
   el.innerHTML = "";
-  el.style.gridTemplateColumns = "repeat(" + keys.length + ", minmax(0,1fr))";
+  // «Figura» o «Modelo» necesita más sitio que los números o letras de las piezas
+  el.style.gridTemplateColumns = keys[0] === "T" ? "minmax(0,1.7fr) repeat(" + (keys.length-1) + ", minmax(0,1fr))"
+    : "repeat(" + keys.length + ", minmax(0,1fr))";
   for(const k of keys){
     const b = document.createElement("button");
     b.innerHTML = tabLabel(k);
-    if(PKEYS.includes(k)) b.setAttribute("aria-label", "Pieza " + k);
+    if(PKEYS.includes(k)) b.setAttribute("aria-label", prac() ? "Opción " + LET[k] : "Pieza " + k);
     b.setAttribute("aria-pressed", isOn(k));
     b.addEventListener("click", () => onClick(k));
     el.appendChild(b);
@@ -1113,6 +1175,10 @@ function renderControls(){
   for(const k of ALL) $("card"+k).classList.toggle("selected", keys.length > 1 && keys.includes(k) && sel === k);
   $("btnRings").setAttribute("aria-pressed", viewers[sel].ringsOn);
   $("btnLink").setAttribute("aria-pressed", linkOn);
+  // Con la vista fija, los giros no hacen nada: se desactivan y se explica por qué
+  const lk = !!viewers[sel].locked;
+  $("lockNote").hidden = !lk;
+  for(const b of [...$("rotgrid").querySelectorAll("button"), $("btnSnap"), $("btnRings")]) b.disabled = lk;
 }
 
 const rg = $("rotgrid");
@@ -1160,7 +1226,13 @@ ALL.forEach(k => {
   };
 });
 function refreshViews(){
-  for(const k of modeKeys()) viewers[k].setFigure(figs[k], active === k ? layer : null, figOpts(k));
+  const p = prac();
+  for(const k of modeKeys()){
+    const f = figOf(k);
+    viewers[k].setFigure(f, !p && active === k ? layer : null, p ? null : figOpts(k));
+    $("count"+k).textContent = f.c.size + (f.c.size===1 ? " cubo" : " cubos");
+    $("empty"+k).hidden = f.c.size > 0;
+  }
 }
 
 // Selectores de tamaño
@@ -1177,6 +1249,7 @@ function refreshViews(){
 });
 
 function setActive(k){
+  if(prac()) return;   // en el ejercicio de rotación no se edita
   active = k;
   if(k){ layer = Math.min(layer, figs[k].n[1]-1); select(k); }
   renderEditor();
@@ -1186,6 +1259,16 @@ $("btnConfirm").addEventListener("click", () => setActive(null));
 document.querySelectorAll("[data-edit]").forEach(b => b.addEventListener("click", () => setActive(b.dataset.edit)));
 
 function renderEditor(){
+  const p = prac();
+  $("editSeg").hidden = p;
+  if(p){
+    $("editTitle").textContent = "Ejercicio de rotación";
+    $("editLocked").textContent = "El modelo y las opciones los ha generado la herramienta y no se editan. Para construir tus propias figuras, pulsa Salir del ejercicio.";
+    $("editLocked").hidden = false;
+    $("editBody").hidden = true;
+    refreshViews();
+    return;
+  }
   fillSeg($("editSeg"), keysFor(), k => k === active, setActive);
   for(const k of ALL){
     $("card"+k).classList.toggle("active", active === k);
@@ -1538,21 +1621,281 @@ function renderCons(){
     }
   }
 }
+// Los botones del panel de resultado sirven a los dos ejercicios
 document.querySelectorAll("[data-ans]").forEach(b => b.addEventListener("click", () => {
-  const k = b.dataset.ans, r = cs.res;
+  const k = b.dataset.ans;
+  if(prac()){ answerRx(k); return; }
+  const r = cs.res;
   if(r.status !== "one") return;
   cs.answer = k;
   if(k === r.sols[0].odd){ cs.revealed = true; cs.last = null; paintCons(); }
   else { cs.wrong.add(k); cs.last = k; }
   renderCons();
 }));
-$("btnHint").addEventListener("click", () => { cs.hint = true; renderCons(); });
-$("btnReveal").addEventListener("click", () => { cs.revealed = true; paintCons(); renderCons(); });
+$("btnHint").addEventListener("click", () => {
+  if(prac()){ rs.hint = true; renderRx(); return; }
+  cs.hint = true; renderCons();
+});
+$("btnReveal").addEventListener("click", () => {
+  if(prac()){ revealRx(); return; }
+  cs.revealed = true; paintCons(); renderCons();
+});
 $("btnOrient").addEventListener("click", () => {
+  if(prac()){ orientRx(); return; }
   const sol = consSol(); if(!sol) return;
   const qT = viewers.T.target().clone();
   for(const p of sol.place) viewers[p.k].animateTo(qT.clone().multiply(rotQuat(p.r)), true);
 });
+
+/* ---------- Ejercicio de rotación ---------- */
+const mirrorX = list => list.map(v => [-v[0], v[1], v[2]]);
+function renderRx(){
+  const ok = rx.correct, nMir = PKEYS.filter(k => rx.kind[k] === "mirror").length;
+  const nNear = PKEYS.filter(k => rx.kind[k] === "near").length;
+  let cls = "neutral", t, d;
+  if(rs.revealed){
+    cls = "ok";
+    t = rs.answer === ok ? "¡Correcto! La opción " + LET[ok] + " es el modelo girado." : "La correcta es la opción " + LET[ok] + ".";
+    d = "Ya puedes girar el modelo y las opciones para comprobarlo. Orientar las opciones las pone en la postura del modelo"
+      + (nMir ? ": " + (nMir > 1 ? "las que están en espejo se verán" : "la que está en espejo se verá") + " como su reflejo" : "")
+      + (nNear ? (nMir ? ", y " : ": ") + (nNear > 1 ? "las distintas no encajan" : "la distinta no encaja") + " de ninguna forma." : ".");
+  } else if(rs.last){
+    cls = "bad";
+    if(rx.kind[rs.last] === "mirror"){
+      t = "La opción " + LET[rs.last] + " es la imagen en espejo del modelo.";
+      d = "Se parece mucho, pero no se consigue girándolo: habría que reflejarlo. Prueba con otra.";
+    } else {
+      t = "La opción " + LET[rs.last] + " es una figura distinta.";
+      d = "Tiene los mismos cubos, pero algún brazo es más largo o gira hacia otro lado. Prueba con otra.";
+    }
+  } else {
+    t = "¿Qué opción es el modelo girado?";
+    d = "El modelo y las opciones están fijos, como en un examen. Cuando lo tengas, pulsa Es esta en la opción correcta; al responder podrás girarlos.";
+  }
+  if(rs.hint && !rs.revealed){
+    d += " Pista: " + (nMir === 1 ? "una de las opciones es" : nMir + " de las opciones son") + " el modelo en espejo. "
+      + "Elige un extremo del modelo, recorre sus brazos y fíjate hacia qué lado gira cada codo.";
+  }
+  $("cverdict").className = "panel verdict " + cls;
+  $("cTitle").textContent = t; $("cText").textContent = d;
+  $("btnHint").hidden = rs.revealed || rs.hint;
+  $("btnReveal").hidden = rs.revealed;
+  $("btnOrient").hidden = !rs.revealed;
+  $("steps").hidden = true;
+  document.querySelectorAll("[data-ans]").forEach(b => { b.hidden = rs.revealed || rs.wrong.has(b.dataset.ans); });
+  for(const k of PKEYS){
+    const kind = rx.kind[k], show = rs.revealed || rs.wrong.has(k);
+    const tag = $("tag"+k);
+    tag.hidden = !show;
+    tag.className = "tag " + (kind === "ok" ? "used" : "odd");
+    tag.textContent = kind === "ok" ? "Correcta" : kind === "mirror" ? "En espejo" : "Distinta";
+    $("card"+k).classList.remove("odd");
+  }
+}
+function revealRx(){
+  rs.revealed = true;
+  for(const k of CKEYS) viewers[k].setLocked(false);
+  renderControls();
+  renderRx();
+}
+function answerRx(k){
+  if(rs.revealed) return;
+  rs.answer = k;
+  if(rx.kind[k] === "ok"){ rs.last = null; revealRx(); return; }
+  rs.wrong.add(k); rs.last = k;
+  renderRx();
+}
+// Gira cada opción hasta la postura del modelo (las que están en espejo, hasta su reflejo)
+function orientRx(){
+  const mp = pts(rx.figs.T), okKey = norm(mp), mirKey = norm(mirrorX(mp));
+  const qT = viewers.T.target().clone();
+  for(const k of PKEYS){
+    const kind = rx.kind[k];
+    const r = kind === "ok" ? findRot(pts(rx.figs[k]), okKey) : kind === "mirror" ? findRot(pts(rx.figs[k]), mirKey) : null;
+    if(r) viewers[k].animateTo(qT.clone().multiply(rotQuat(r)), true);
+  }
+}
+
+// Figuras de «brazos»: una cadena de cubos con codos de 90°, sin brazos que se toquen
+function buildChain(lens, dirs){
+  const cells = [[0,0,0]];
+  let cur = [0,0,0];
+  for(let i=0; i<lens.length; i++)
+    for(let s=0; s<lens[i]; s++){ cur = [cur[0]+dirs[i][0], cur[1]+dirs[i][1], cur[2]+dirs[i][2]]; cells.push(cur); }
+  const keys = cells.map(keyOf);
+  if(new Set(keys).size !== keys.length) return null;
+  for(let i=0; i<cells.length; i++) for(let j=i+2; j<cells.length; j++){
+    const a = cells[i], b = cells[j];
+    if(Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]) + Math.abs(a[2]-b[2]) === 1) return null;
+  }
+  const p = normPts(cells);
+  if([0,1,2].some(i => Math.max(...p.map(v => v[i])) >= 5)) return null;
+  return p;
+}
+const dot3 = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+function randChain(N, bends){
+  for(let t=0; t<300; t++){
+    const lens = new Array(bends + 1).fill(1);
+    for(let s = N - 1 - lens.length; s > 0; s--) lens[rnd(lens.length)]++;
+    const dirs = [pick(DIRS)];
+    while(dirs.length < lens.length) dirs.push(pick(DIRS.filter(d => dot3(d, dirs[dirs.length-1]) === 0)));
+    // Que use las tres direcciones: si no, la figura es plana y su espejo es ella misma girada
+    if(new Set(dirs.map(d => d.findIndex(x => x !== 0))).size < 3) continue;
+    const pts3 = buildChain(lens, dirs);
+    if(pts3) return {lens, dirs, pts:pts3};
+  }
+  return null;
+}
+// Trampa «casi igual»: un brazo gira hacia otro lado
+function nearBend(ch){
+  for(let t=0; t<40; t++){
+    const i = 1 + rnd(ch.dirs.length - 1);
+    const cand = DIRS.filter(d => dot3(d, ch.dirs[i-1]) === 0 && keyOf(d) !== keyOf(ch.dirs[i])
+      && (i + 1 >= ch.dirs.length || dot3(d, ch.dirs[i+1]) === 0));
+    if(!cand.length) continue;
+    const dirs = ch.dirs.slice(); dirs[i] = pick(cand);
+    const p = buildChain(ch.lens, dirs);
+    if(p) return p;
+  }
+  return null;
+}
+// Trampa «casi igual»: un cubo pasa de un brazo a otro (mismos cubos, brazos de otra longitud)
+function nearLen(ch){
+  for(let t=0; t<40; t++){
+    const i = rnd(ch.lens.length), j = rnd(ch.lens.length);
+    if(i === j || ch.lens[i] < 2) continue;
+    const lens = ch.lens.slice(); lens[i]--; lens[j]++;
+    const p = buildChain(lens, ch.dirs);
+    if(p) return p;
+  }
+  return null;
+}
+// Cuánto se ve el cubo peor visto desde la cámara fija (puntos de sus caras que llegan a la cámara sin chocar)
+const VIEW_DIR = new THREE.Vector3(5, 9.5, 14).normalize();
+function visScore(p){
+  const D = [VIEW_DIR.x, VIEW_DIR.y, VIEW_DIR.z];
+  const S = new Set(p.map(keyOf));
+  const hits = (o, skip) => p.some(b => {
+    if(b === skip) return false;
+    let t0 = 1e-4, t1 = Infinity;
+    for(let a=0; a<3; a++){
+      const lo = (b[a] - o[a]) / D[a], hi = (b[a] + 1 - o[a]) / D[a];
+      t0 = Math.max(t0, Math.min(lo, hi)); t1 = Math.min(t1, Math.max(lo, hi));
+    }
+    return t0 < t1;
+  });
+  let worst = Infinity;
+  for(const c of p){
+    let score = 0;
+    for(let a=0; a<3; a++){
+      const nb = c.slice(); nb[a]++;
+      if(S.has(keyOf(nb))) continue;
+      const u = (a + 1) % 3, w = (a + 2) % 3;
+      for(const su of [0.2, 0.5, 0.8]) for(const sw of [0.2, 0.5, 0.8]){
+        const o = c.slice(); o[a] += 1; o[u] += su; o[w] += sw;
+        if(!hits(o, c)) score++;
+      }
+    }
+    worst = Math.min(worst, score);
+  }
+  return worst;
+}
+// Elige al azar una postura en la que se vean bien todos los cubos (y distinta de la del modelo)
+function orientFor(points, avoid){
+  for(const r of ROTS.slice().sort(() => Math.random() - .5)){
+    const p = normPts(points.map(v => applyRot(r, v)));
+    if(avoid && norm(p) === avoid) continue;
+    if(visScore(p) >= 5) return p;
+  }
+  return null;
+}
+const RLEVELS = {
+  1: {n:[6,7],  b:[2,2], mir:1, near:["len","bend"]},
+  2: {n:[8,9],  b:[2,3], mir:1, near:["bend","bend"]},
+  3: {n:[9,10], b:[3,3], mir:2, near:["bend"]}
+};
+function customRot(){
+  const n = +$("rN").value, b = Math.min(+$("rB").value, n - 2), mir = +$("rM").value;
+  const near = ["bend","len"].slice(0, 3 - mir);
+  if(near.length < 3 - mir) near.push("bend");
+  return {n:[n, n], b:[b, b], mir, near};
+}
+function generateRot(level){
+  const L = level === "c" ? customRot() : RLEVELS[level] || RLEVELS[2];
+  for(let attempt=0; attempt<300; attempt++){
+    const N = L.n[0] + rnd(L.n[1] - L.n[0] + 1), B = L.b[0] + rnd(L.b[1] - L.b[0] + 1);
+    const ch = randChain(N, B);
+    if(!ch) continue;
+    const m = ch.pts, mc = canon(m), mmc = canon(mirrorX(m));
+    if(mc === mmc) continue;
+    const opts = [m];
+    for(let i=0; i<L.mir; i++) opts.push(mirrorX(m));
+    // Cambiar un codo a veces da justo el espejo: las trampas «distintas» tienen que serlo de verdad
+    for(const t of L.near){
+      for(let k=0; k<15; k++){
+        const d = t === "len" ? nearLen(ch) : nearBend(ch);
+        if(!d) break;
+        const c = canon(d);
+        if(c !== mc && c !== mmc){ opts.push(d); break; }
+      }
+    }
+    if(opts.length !== 4) continue;
+    // Se clasifica cada opción comparándola de verdad con el modelo; solo una puede ser el modelo girado
+    const kinds = opts.map(p => { const c = canon(p); return c === mc ? "ok" : c === mmc ? "mirror" : "near"; });
+    if(kinds.filter(k => k === "ok").length !== 1) continue;
+    const nearC = opts.filter((_, i) => kinds[i] === "near").map(canon);
+    if(new Set(nearC).size !== nearC.length) continue;
+    const md = orientFor(m, null);
+    if(!md) continue;
+    const disp = opts.map(p => orientFor(p, norm(md)));
+    if(disp.some(x => !x)) continue;
+    const order = [0,1,2,3].sort(() => Math.random() - .5);
+    rx.figs.T = toFig(md);
+    PKEYS.forEach((k, i) => { rx.figs[k] = toFig(disp[order[i]]); rx.kind[k] = kinds[order[i]]; });
+    rx.correct = PKEYS.find(k => rx.kind[k] === "ok");
+    rs = {revealed:false, wrong:new Set(), last:null, hint:false, answer:null};
+    return true;
+  }
+  return false;
+}
+function newRotExercise(){
+  if(!generateRot($("rlevel").value)){
+    if(!rx.correct) return false;
+    $("cverdict").className = "panel verdict warn";
+    $("cTitle").textContent = "No he encontrado un ejercicio con esos valores.";
+    $("cText").textContent = "Prueba con más cubos o con menos codos. El ejercicio anterior sigue aquí.";
+    return false;
+  }
+  rx.on = true;
+  if(mode === "rot") sel = "T";
+  applyLayout();
+  return true;
+}
+$("btnRotPractice").addEventListener("click", () => {
+  if(rx.correct){ rx.on = true; sel = "T"; applyLayout(); }   // vuelve al ejercicio que había
+  else newRotExercise();
+});
+$("btnExit").addEventListener("click", () => {
+  rx.on = false;
+  for(const k of CKEYS) viewers[k].setLocked(false);
+  sel = "A";
+  applyLayout();
+  save();
+});
+(function(){
+  const fill = (id, a, b, v) => { const s = $(id); for(let i=a; i<=b; i++){ const o = document.createElement("option"); o.value = i; o.textContent = i; s.appendChild(o); } s.value = v; };
+  fill("rN", 6, 12, 8); fill("rB", 2, 4, 3); fill("rM", 1, 2, 1);
+  try{
+    const g = JSON.parse(localStorage.getItem("taller-cubos-rgen") || "null");
+    if(g) for(const [id, v] of [["rlevel",g.l],["rN",g.n],["rB",g.b],["rM",g.m]])
+      if([...$(id).options].some(o => o.value === v)) $(id).value = v;
+  }catch(e){}
+  const saveR = () => {
+    try{ localStorage.setItem("taller-cubos-rgen", JSON.stringify({l:$("rlevel").value, n:$("rN").value, b:$("rB").value, m:$("rM").value})); }catch(e){}
+  };
+  $("rlevel").addEventListener("change", () => { $("rcustom").hidden = $("rlevel").value !== "c"; saveR(); });
+  for(const id of ["rN","rB","rM"]) $(id).addEventListener("change", saveR);
+})();
 
 /* ---------- Generador de ejercicios ---------- */
 const LEVELS = {
@@ -1704,6 +2047,7 @@ function generate(level){
   return false;
 }
 $("btnNew").addEventListener("click", () => {
+  if(prac()){ newRotExercise(); return; }
   if(generate($("level").value)) return;
   // Con cajas muy pequeñas (o casi llenas) a veces no hay forma de hacer un ejercicio con una sola respuesta
   $("cverdict").className = "panel verdict warn";
